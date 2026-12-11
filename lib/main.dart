@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'theme/app_theme.dart';
+import 'widgets/phone_frame.dart';
 
 void main() => runApp(const MondoApp());
 
@@ -13,6 +14,7 @@ class MondoApp extends StatelessWidget {
       title: 'MONDO',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
+      builder: (context, child) => PhoneFrame(child: child!),
       home: Scaffold(
         body: Center(
           child: Padding(

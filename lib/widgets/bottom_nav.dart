@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../screens/cart_screen.dart';
 import '../screens/favorites_screen.dart';
 import '../screens/home_screen.dart';
 import '../theme/app_colors.dart';
@@ -23,7 +24,8 @@ class BottomNav extends StatelessWidget {
     final Widget? page = switch (index) {
       0 => const HomeScreen(),
       1 => const FavoritesScreen(),
-      _ => null, // Panier et Profil : prochains commits
+      2 => const CartScreen(),
+      _ => null, // Profil : plus tard
     };
     if (page == null) return;
 

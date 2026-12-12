@@ -41,7 +41,7 @@ class CategoryScreen extends StatelessWidget {
     final list = products.where((p) => p.category == category).toList();
 
     return Scaffold(
-      bottomNavigationBar: BottomNav(currentIndex: 0, onTap: (i) {}),
+      bottomNavigationBar: BottomNav(currentIndex: 0),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 24, 12, 16),

@@ -16,7 +16,7 @@ class FavoritesScreen extends StatelessWidget {
     final service = FavoritesService.instance;
 
     return Scaffold(
-      bottomNavigationBar: BottomNav(currentIndex: 1, onTap: (i) {}),
+      bottomNavigationBar: BottomNav(currentIndex: 1),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 34, 12, 16),

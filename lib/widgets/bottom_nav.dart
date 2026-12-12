@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../screens/favorites_screen.dart';
+import '../screens/home_screen.dart';
 import '../theme/app_colors.dart';
 
 /// Barre du bas : Accueil, Favoris, Panier, Profil.
+/// Elle ouvre elle-même l'écran correspondant à l'onglet touché.
 class BottomNav extends StatelessWidget {
   final int currentIndex; // onglet actif (0 = Accueil)
-  final ValueChanged<int> onTap;
 
-  const BottomNav({super.key, required this.currentIndex, required this.onTap});
+  const BottomNav({super.key, required this.currentIndex});
 
   static const _items = [
     (Icons.home_outlined, 'Accueil'),
@@ -15,6 +17,22 @@ class BottomNav extends StatelessWidget {
     (Icons.shopping_cart_outlined, 'Panier'),
     (Icons.person_outline, 'Profil'),
   ];
+
+  /// Remplace la pile d'écrans par l'écran de l'onglet choisi.
+  void _openTab(BuildContext context, int index) {
+    final Widget? page = switch (index) {
+      0 => const HomeScreen(),
+      1 => const FavoritesScreen(),
+      _ => null, // Panier et Profil : prochains commits
+    };
+    if (page == null) return;
+
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => page),
+      (route) => false,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +44,7 @@ class BottomNav extends StatelessWidget {
         children: [
           for (var i = 0; i < _items.length; i++)
             InkWell(
-              onTap: () => onTap(i),
+              onTap: () => _openTab(context, i),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [

@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final list = _visible;
 
     return Scaffold(
-      bottomNavigationBar: BottomNav(currentIndex: 0, onTap: (i) {}),
+      bottomNavigationBar: BottomNav(currentIndex: 0),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 24, 12, 16),

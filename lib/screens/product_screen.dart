@@ -49,7 +49,7 @@ class _ProductScreenState extends State<ProductScreen> {
     final product = widget.product;
 
     return Scaffold(
-      bottomNavigationBar: BottomNav(currentIndex: 0, onTap: (i) {}),
+      bottomNavigationBar: BottomNav(currentIndex: 0),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(12, 34, 12, 16),

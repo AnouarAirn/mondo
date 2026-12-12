@@ -12,11 +12,12 @@ class AppTheme {
       scaffoldBackgroundColor: AppColors.background,
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.sageDark,
-          foregroundColor: Colors.white,
-          minimumSize: const Size.fromHeight(50),
+          backgroundColor: AppColors.button,
+          foregroundColor: Colors.black,
+          elevation: 0,
+          minimumSize: const Size.fromHeight(55),
           shape: const StadiumBorder(),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
         ),
       ),
     );

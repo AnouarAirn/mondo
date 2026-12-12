@@ -5,6 +5,7 @@ import '../models/product.dart';
 import '../theme/app_colors.dart';
 import '../widgets/bottom_nav.dart';
 import '../widgets/product_card.dart';
+import 'category_screen.dart';
 
 /// Écran d'accueil : recherche, catégories et produits populaires.
 class HomeScreen extends StatefulWidget {
@@ -19,20 +20,16 @@ class _HomeScreenState extends State<HomeScreen> {
   static const _popularIds = [5, 2]; // Fauteuil Nawabari, Canapés Nuage
 
   String _query = ''; // texte tapé dans la recherche
-  String? _selectedCategory; // catégorie choisie (null = aucune)
 
-  /// Sans recherche ni filtre : les produits populaires.
-  /// Sinon : les produits qui correspondent.
+  /// Sans recherche : les produits populaires.
+  /// Avec recherche : les produits dont le nom correspond.
   List<Product> get _visible {
-    final filtering = _query.isNotEmpty || _selectedCategory != null;
-    if (!filtering) {
+    if (_query.isEmpty) {
       return products.where((p) => _popularIds.contains(p.id)).toList();
     }
-    return products.where((p) {
-      final text = p.name.toLowerCase().contains(_query.toLowerCase());
-      final cat = _selectedCategory == null || p.category == _selectedCategory;
-      return text && cat;
-    }).toList();
+    return products
+        .where((p) => p.name.toLowerCase().contains(_query.toLowerCase()))
+        .toList();
   }
 
   @override
@@ -51,7 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Image.asset(
                 'assets/images/logo.png',
                 height: 35,
-                errorBuilder: (_, __, ___) => const Text(
+                errorBuilder: (_, _, _) => const Text(
                   'MONDO',
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 22),
                 ),
@@ -74,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: 58,
                     height: 55,
                     fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) => const CircleAvatar(
+                    errorBuilder: (_, _, _) => const CircleAvatar(
                       radius: 28,
                       child: Icon(Icons.person),
                     ),
@@ -125,19 +122,22 @@ class _HomeScreenState extends State<HomeScreen> {
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: _categories.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 7),
+                separatorBuilder: (_, _) => const SizedBox(width: 7),
                 itemBuilder: (_, i) {
                   final name = _categories[i];
-                  final selected = name == _selectedCategory;
                   return GestureDetector(
-                    onTap: () => setState(
-                      () => _selectedCategory = selected ? null : name,
+                    // Ouvre l'écran de la catégorie choisie
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => CategoryScreen(category: name),
+                      ),
                     ),
                     child: Container(
                       width: 109,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: selected ? AppColors.sageDark : AppColors.sage,
+                        color: AppColors.sage,
                         borderRadius: BorderRadius.circular(22),
                       ),
                       child: Text(

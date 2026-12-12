@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/phone_frame.dart';
 
@@ -15,17 +16,7 @@ class MondoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       builder: (context, child) => PhoneFrame(child: child!),
-      home: Scaffold(
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: ElevatedButton(
-              onPressed: () {},
-              child: const Text('Commencer'),
-            ),
-          ),
-        ),
-      ),
+      home: const HomeScreen(),
     );
   }
 }

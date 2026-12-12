@@ -32,6 +32,8 @@ class _ProductCardState extends State<ProductCard> {
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
+    // Petite image si elle existe, sinon la première image du produit.
+    final imagePath = product.thumbnail ?? product.images.first;
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -61,7 +63,7 @@ class _ProductCardState extends State<ProductCard> {
             Expanded(
               child: Center(
                 child: Image.asset(
-                  product.images.first,
+                  imagePath,
                   fit: BoxFit.contain,
                   errorBuilder: (_, _, _) => const Icon(
                     Icons.chair_outlined,

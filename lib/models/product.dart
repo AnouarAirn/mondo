@@ -3,9 +3,10 @@ class Product {
   final int id;
   final String name;
   final double price;
-  final String category; // ex. 'Canapés', 'Fauteuils'
+  final String category;
   final String description;
-  final List<String> images; // vues pour la rotation 360°
+  final List<String> images;
+  final String? thumbnail;
 
   const Product({
     required this.id,
@@ -14,6 +15,7 @@ class Product {
     required this.category,
     required this.description,
     required this.images,
+    this.thumbnail,
   });
 
   /// Prix au format du prototype : 2989 -> "2 989$".

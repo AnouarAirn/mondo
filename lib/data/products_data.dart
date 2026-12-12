@@ -18,6 +18,7 @@ const List<Product> products = [
       'assets/images/indivi_dos.png',
       'assets/images/indivi_gauche.png',
     ],
+    thumbnail: 'assets/images/indivi_miniature.png',
   ),
   Product(
     id: 2,

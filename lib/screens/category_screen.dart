@@ -4,6 +4,7 @@ import '../data/products_data.dart';
 import '../theme/app_colors.dart';
 import '../widgets/bottom_nav.dart';
 import '../widgets/product_card.dart';
+import 'product_screen.dart';
 
 /// Écran d'une catégorie (ex. Canapés) : produits de cette catégorie.
 class CategoryScreen extends StatelessWidget {
@@ -118,7 +119,13 @@ class CategoryScreen extends StatelessWidget {
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 14,
                 childAspectRatio: 0.85,
-                children: [for (final p in list) ProductCard(product: p)],
+                children: [
+                  for (final p in list)
+                    ProductCard(
+                      product: p,
+                      onTap: () => openProduct(context, p),
+                    ),
+                ],
               ),
           ],
         ),

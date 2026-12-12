@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../widgets/bottom_nav.dart';
 import '../widgets/product_card.dart';
 import 'category_screen.dart';
+import 'product_screen.dart';
 
 /// Écran d'accueil : recherche, catégories et produits populaires.
 class HomeScreen extends StatefulWidget {
@@ -191,7 +192,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisSpacing: 14,
                 crossAxisSpacing: 14,
                 childAspectRatio: 0.85,
-                children: [for (final p in list) ProductCard(product: p)],
+                children: [
+                  for (final p in list)
+                    ProductCard(
+                      product: p,
+                      onTap: () => openProduct(context, p),
+                    ),
+                ],
               ),
           ],
         ),

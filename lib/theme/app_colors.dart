@@ -13,4 +13,5 @@ class AppColors {
   static const Color hint = Color(0x87000000); // texte du champ
   static const Color heart = Color(0xFFD6453D); // coeur actif
   static const Color navActive = Color(0xFFD17A00); // icône active (orange)
+  static const Color button = Color(0xFFB0C7A7); // boutons d'action
 }

@@ -2,21 +2,15 @@ import 'package:flutter/material.dart';
 
 import '../models/product.dart';
 import '../theme/app_colors.dart';
+import 'favorite_button.dart';
 
 /// Carte produit : coeur, photo, indicateur, nom, prix et bouton "+".
-class ProductCard extends StatefulWidget {
+class ProductCard extends StatelessWidget {
   final Product product;
   final VoidCallback? onTap; // ouvrir la fiche produit
   final VoidCallback? onAdd; // ajouter au panier
 
   const ProductCard({super.key, required this.product, this.onTap, this.onAdd});
-
-  @override
-  State<ProductCard> createState() => _ProductCardState();
-}
-
-class _ProductCardState extends State<ProductCard> {
-  bool _isFavorite = false; // état local pour l'instant
 
   /// Un petit trait de l'indicateur sous la photo.
   Widget _bar(Color color) => Expanded(
@@ -31,12 +25,11 @@ class _ProductCardState extends State<ProductCard> {
 
   @override
   Widget build(BuildContext context) {
-    final product = widget.product;
     // Petite image si elle existe, sinon la première image du produit.
     final imagePath = product.thumbnail ?? product.images.first;
 
     return GestureDetector(
-      onTap: widget.onTap,
+      onTap: onTap,
       child: Container(
         padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
         decoration: BoxDecoration(
@@ -50,14 +43,7 @@ class _ProductCardState extends State<ProductCard> {
             // Coeur en haut à droite
             Align(
               alignment: Alignment.topRight,
-              child: GestureDetector(
-                onTap: () => setState(() => _isFavorite = !_isFavorite),
-                child: Icon(
-                  _isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: _isFavorite ? AppColors.heart : Colors.black,
-                  size: 24,
-                ),
-              ),
+              child: FavoriteButton(product: product),
             ),
             // Photo du produit
             Expanded(
@@ -111,7 +97,7 @@ class _ProductCardState extends State<ProductCard> {
                   ),
                 ),
                 GestureDetector(
-                  onTap: widget.onAdd,
+                  onTap: onAdd,
                   child: Container(
                     width: 37,
                     height: 37,

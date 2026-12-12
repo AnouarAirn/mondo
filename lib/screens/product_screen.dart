@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/favorite_button.dart';
 import '../models/product.dart';
 import '../theme/app_colors.dart';
 import '../widgets/bottom_nav.dart';
@@ -27,7 +28,6 @@ class _ProductScreenState extends State<ProductScreen> {
 
   int _view = 0; // index de la vue affichée
   double _dragged = 0; // distance glissée depuis le dernier changement
-  bool _isFavorite = false;
 
   /// Appelée à chaque mouvement du doigt ou de la souris.
   void _onDrag(DragUpdateDetails details) {
@@ -150,20 +150,11 @@ class _ProductScreenState extends State<ProductScreen> {
                         ),
                       ),
                       // Coeur (favori)
+                      // Coeur (favori)
                       Positioned(
                         right: 14,
                         top: 12,
-                        child: GestureDetector(
-                          onTap: () =>
-                              setState(() => _isFavorite = !_isFavorite),
-                          child: Icon(
-                            _isFavorite
-                                ? Icons.favorite
-                                : Icons.favorite_border,
-                            color: _isFavorite ? AppColors.heart : Colors.black,
-                            size: 24,
-                          ),
-                        ),
+                        child: FavoriteButton(product: product),
                       ),
                       // Bouton "+"
                       Positioned(

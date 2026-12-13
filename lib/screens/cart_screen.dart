@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'payment_screen.dart';
 import '../models/cart_item.dart';
 import '../services/cart_service.dart';
 import '../theme/app_colors.dart';
@@ -255,9 +256,12 @@ class _CartScreenState extends State<CartScreen> {
                   child: ElevatedButton(
                     onPressed: items.isEmpty
                         ? null
-                        : () {
-                            // Relié à l'écran de paiement plus tard.
-                          },
+                        : () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const PaymentScreen(),
+                            ),
+                          ),
                     child: const Text('Commander'),
                   ),
                 ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
 import 'theme/app_theme.dart';
 import 'widgets/phone_frame.dart';
 
@@ -16,7 +16,7 @@ class MondoApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       builder: (context, child) => PhoneFrame(child: child!),
-      home: const HomeScreen(),
+      home: const LoginScreen(),
     );
   }
 }

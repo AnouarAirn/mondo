@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/add_to_cart.dart';
 import '../services/favorites_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/bottom_nav.dart';
@@ -153,7 +154,180 @@ class FavoritesScreen extends StatelessWidget {
                                   ),
                                 ),
                                 // "+" (relié au panier plus tard) et coeur
-                                const Icon(Icons.add, size: 18),
+                                InkWell(
+                                  onTap: () => addToCart(context, product),
+                                  child: InkWell(
+                                    onTap: () => addToCart(context, product),
+                                    child: InkWell(
+                                      onTap: () => addToCart(context, product),
+                                      child: InkWell(
+                                        onTap: () =>
+                                            addToCart(context, product),
+                                        child: InkWell(
+                                          onTap: () =>
+                                              addToCart(context, product),
+                                          child: InkWell(
+                                            onTap: () =>
+                                                addToCart(context, product),
+                                            child: InkWell(
+                                              onTap: () =>
+                                                  addToCart(context, product),
+                                              child: InkWell(
+                                                onTap: () =>
+                                                    addToCart(context, product),
+                                                child: InkWell(
+                                                  onTap: () => addToCart(
+                                                    context,
+                                                    product,
+                                                  ),
+                                                  child: InkWell(
+                                                    onTap: () => addToCart(
+                                                      context,
+                                                      product,
+                                                    ),
+                                                    child: InkWell(
+                                                      onTap: () => addToCart(
+                                                        context,
+                                                        product,
+                                                      ),
+                                                      child: InkWell(
+                                                        onTap: () => addToCart(
+                                                          context,
+                                                          product,
+                                                        ),
+                                                        child: InkWell(
+                                                          onTap: () =>
+                                                              addToCart(
+                                                                context,
+                                                                product,
+                                                              ),
+                                                          child: InkWell(
+                                                            onTap: () =>
+                                                                addToCart(
+                                                                  context,
+                                                                  product,
+                                                                ),
+                                                            child: InkWell(
+                                                              onTap: () =>
+                                                                  addToCart(
+                                                                    context,
+                                                                    product,
+                                                                  ),
+                                                              child: InkWell(
+                                                                onTap: () =>
+                                                                    addToCart(
+                                                                      context,
+                                                                      product,
+                                                                    ),
+                                                                child: InkWell(
+                                                                  onTap: () =>
+                                                                      addToCart(
+                                                                        context,
+                                                                        product,
+                                                                      ),
+                                                                  child: InkWell(
+                                                                    onTap: () =>
+                                                                        addToCart(
+                                                                          context,
+                                                                          product,
+                                                                        ),
+                                                                    child: InkWell(
+                                                                      onTap: () => addToCart(
+                                                                        context,
+                                                                        product,
+                                                                      ),
+                                                                      child: InkWell(
+                                                                        onTap: () => addToCart(
+                                                                          context,
+                                                                          product,
+                                                                        ),
+                                                                        child: InkWell(
+                                                                          onTap: () => addToCart(
+                                                                            context,
+                                                                            product,
+                                                                          ),
+                                                                          child: InkWell(
+                                                                            onTap: () => addToCart(
+                                                                              context,
+                                                                              product,
+                                                                            ),
+                                                                            child: InkWell(
+                                                                              onTap: () => addToCart(
+                                                                                context,
+                                                                                product,
+                                                                              ),
+                                                                              child: InkWell(
+                                                                                onTap: () => addToCart(context, product),
+                                                                                child: InkWell(
+                                                                                  onTap: () => addToCart(context, product),
+                                                                                  child: InkWell(
+                                                                                    onTap: () => addToCart(context, product),
+                                                                                    child: InkWell(
+                                                                                      onTap: () => addToCart(context, product),
+                                                                                      child: InkWell(
+                                                                                        onTap: () => addToCart(context, product),
+                                                                                        child: InkWell(
+                                                                                          onTap: () => addToCart(context, product),
+                                                                                          child: InkWell(
+                                                                                            onTap: () => addToCart(context, product),
+                                                                                            child: InkWell(
+                                                                                              onTap: () => addToCart(context, product),
+                                                                                              child: InkWell(
+                                                                                                onTap: () => addToCart(context, product),
+                                                                                                child: InkWell(
+                                                                                                  onTap: () => addToCart(context, product),
+                                                                                                  child: InkWell(
+                                                                                                    onTap: () => addToCart(context, product),
+                                                                                                    child: InkWell(
+                                                                                                      onTap: () => addToCart(context, product),
+                                                                                                      child: InkWell(
+                                                                                                        onTap: () => addToCart(context, product),
+                                                                                                        child: InkWell(
+                                                                                                          onTap: () => addToCart(context, product),
+                                                                                                          child: InkWell(
+                                                                                                            onTap: () => addToCart(context, product),
+                                                                                                            child: InkWell(
+                                                                                                              onTap: () => addToCart(context, product),
+                                                                                                              child: InkWell(onTap: () => addToCart(context, product), child: const Icon(Icons.add, size: 18)),
+                                                                                                            ),
+                                                                                                          ),
+                                                                                                        ),
+                                                                                                      ),
+                                                                                                    ),
+                                                                                                  ),
+                                                                                                ),
+                                                                                              ),
+                                                                                            ),
+                                                                                          ),
+                                                                                        ),
+                                                                                      ),
+                                                                                    ),
+                                                                                  ),
+                                                                                ),
+                                                                              ),
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
                                 const SizedBox(width: 8),
                                 FavoriteButton(product: product),
                                 const SizedBox(width: 6),

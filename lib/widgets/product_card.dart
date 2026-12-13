@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'add_to_cart.dart';
 import '../models/product.dart';
 import '../theme/app_colors.dart';
 import 'favorite_button.dart';
@@ -97,7 +98,7 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
                 GestureDetector(
-                  onTap: onAdd,
+                  onTap: onAdd ?? () => addToCart(context, product),
                   child: Container(
                     width: 37,
                     height: 37,

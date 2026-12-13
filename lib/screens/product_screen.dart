@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/favorite_button.dart';
 import '../models/product.dart';
 import '../theme/app_colors.dart';
+import '../widgets/add_to_cart.dart';
 import '../widgets/bottom_nav.dart';
+import '../widgets/favorite_button.dart';
 
 /// Ouvre la fiche d'un produit (utilisé par les cartes produit).
 void openProduct(BuildContext context, Product product) {
@@ -150,27 +151,29 @@ class _ProductScreenState extends State<ProductScreen> {
                         ),
                       ),
                       // Coeur (favori)
-                      // Coeur (favori)
                       Positioned(
                         right: 14,
                         top: 12,
                         child: FavoriteButton(product: product),
                       ),
-                      // Bouton "+"
+                      // Bouton "+" : ajoute au panier
                       Positioned(
                         right: 10,
                         bottom: 10,
-                        child: Container(
-                          width: 37,
-                          height: 37,
-                          decoration: const BoxDecoration(
-                            color: AppColors.sage,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.add,
-                            color: Colors.white,
-                            size: 24,
+                        child: GestureDetector(
+                          onTap: () => addToCart(context, product),
+                          child: Container(
+                            width: 37,
+                            height: 37,
+                            decoration: const BoxDecoration(
+                              color: AppColors.sage,
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(
+                              Icons.add,
+                              color: Colors.white,
+                              size: 24,
+                            ),
                           ),
                         ),
                       ),
@@ -222,9 +225,7 @@ class _ProductScreenState extends State<ProductScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: ElevatedButton(
-                onPressed: () {
-                  // Sera relié au panier dans un prochain commit.
-                },
+                onPressed: () => addToCart(context, product),
                 child: const Text('Ajouter au panier'),
               ),
             ),

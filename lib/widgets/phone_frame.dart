@@ -12,7 +12,7 @@ class PhoneFrame extends StatelessWidget {
       color: const Color(0xFF8B8786),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440, maxHeight: 956),
+          constraints: const BoxConstraints(maxWidth: 405, maxHeight: 875),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(32),
             child: child,

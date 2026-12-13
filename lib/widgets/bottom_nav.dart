@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-
 import '../screens/cart_screen.dart';
 import '../screens/favorites_screen.dart';
 import '../screens/home_screen.dart';
+import '../screens/profile_screen.dart';
 import '../theme/app_colors.dart';
 
 /// Barre du bas : Accueil, Favoris, Panier, Profil.
@@ -21,13 +21,12 @@ class BottomNav extends StatelessWidget {
 
   /// Remplace la pile d'écrans par l'écran de l'onglet choisi.
   void _openTab(BuildContext context, int index) {
-    final Widget? page = switch (index) {
+    final Widget page = switch (index) {
       0 => const HomeScreen(),
       1 => const FavoritesScreen(),
       2 => const CartScreen(),
-      _ => null, // Profil : plus tard
+      _ => const ProfileScreen(),
     };
-    if (page == null) return;
 
     Navigator.pushAndRemoveUntil(
       context,
@@ -53,9 +52,7 @@ class BottomNav extends StatelessWidget {
                   Icon(
                     _items[i].$1,
                     size: 30,
-                    color: i == currentIndex
-                        ? AppColors.navActive
-                        : Colors.black,
+                    color: i == currentIndex ? AppColors.navActive : Colors.black,
                   ),
                   const SizedBox(height: 2),
                   Text(_items[i].$2, style: const TextStyle(fontSize: 18)),
